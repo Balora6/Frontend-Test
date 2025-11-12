@@ -1,0 +1,513 @@
+/* ===== 1. Design System (Web Awesome) & Variables ===== */
+:root {
+    /* Colors */
+    --wa-blue-50:  #f0f9ff;
+    --wa-blue-100: #e0f2fe;
+    --wa-blue-300: #7dd3fc;
+    --wa-blue-500: #0ea5e9;
+    --wa-blue-600: #0284c7;
+    --wa-blue-700: #0369a1;
+    
+    --wa-gray-50:  #f9fafb;
+    --wa-gray-100: #f3f4f6;
+    --wa-gray-400: #9ca3af;
+    --wa-gray-600: #4b5563;
+    --wa-gray-900: #111827;
+    
+    --wa-white: #ffffff;
+    
+    /* Typography */
+    --wa-font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    
+    /* Radius & Shadow */
+    --wa-radius-lg: 12px;
+    --wa-radius-md: 8px;
+    --wa-radius-sm: 4px;
+    --wa-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --wa-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --wa-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* ===== 2. Global Styles & Resets ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--wa-font-family);
+    color: var(--wa-gray-600);
+    background-color: var(--wa-white);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5 {
+    margin: 0 0 0.5em 0;
+    color: var(--wa-gray-900);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+p {
+    margin: 0 0 1rem 0;
+}
+
+a {
+    color: var(--wa-blue-600);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--wa-blue-700);
+}
+
+/* ===== 3. Web Awesome (WA) Components ===== */
+.wa-container {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.wa-button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--wa-font-family);
+    font-size: 1rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: var(--wa-radius-md);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.wa-button-primary {
+    background-color: var(--wa-blue-600);
+    color: var(--wa-white);
+    box-shadow: var(--wa-shadow-sm);
+}
+.wa-button-primary:hover {
+    background-color: var(--wa-blue-700);
+    color: var(--wa-white);
+    transform: translateY(-2px);
+    box-shadow: var(--wa-shadow-md);
+}
+
+.wa-button-secondary {
+    background-color: var(--wa-white);
+    color: var(--wa-blue-600);
+    border-color: var(--wa-blue-300);
+}
+.wa-button-secondary:hover {
+    background-color: var(--wa-blue-50);
+    color: var(--wa-blue-700);
+    border-color: var(--wa-blue-500);
+}
+
+.wa-button-lg { font-size: 1.125rem; padding: 0.875rem 2rem; }
+.wa-button-small { font-size: 0.875rem; padding: 0.5rem 1rem; }
+.wa-button-full { width: 100%; }
+
+.wa-card {
+    background-color: var(--wa-white);
+    border: 1px solid var(--wa-gray-100);
+    border-radius: var(--wa-radius-lg);
+    box-shadow: var(--wa-shadow-md);
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.wa-input, .wa-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--wa-font-family);
+    font-size: 1rem;
+    border: 1px solid var(--wa-gray-100);
+    border-radius: var(--wa-radius-md);
+    background-color: var(--wa-gray-50);
+}
+.wa-input:focus {
+    outline: 2px solid var(--wa-blue-500);
+    border-color: var(--wa-blue-500);
+    background-color: var(--wa-white);
+}
+
+.wa-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--wa-gray-900);
+}
+
+.wa-eyebrow {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--wa-blue-600);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.wa-h1 { font-size: 3rem; }
+.wa-h2 { font-size: 2.25rem; }
+.wa-h4 { font-size: 1.25rem; }
+.wa-h5 { font-size: 1.125rem; }
+.wa-text-xl { font-size: 1.25rem; max-width: 60ch; }
+
+/* ===== 4. Page Layout & Sections ===== */
+
+/* Header */
+.main-header {
+    background-color: var(--wa-white);
+    border-bottom: 1px solid var(--wa-gray-100);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--wa-gray-900);
+}
+.logo-svg {
+    width: 24px;
+    height: 24px;
+    color: var(--wa-blue-600);
+}
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.nav-link {
+    font-weight: 600;
+    color: var(--wa-gray-600);
+    padding: 0.5rem 0;
+    position: relative;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--wa-blue-600);
+    transition: width 0.3s ease;
+}
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--wa-gray-900);
+    cursor: pointer;
+}
+
+/* Popover Styling */
+.wa-popover {
+    border: 1px solid var(--wa-gray-100);
+    border-radius: var(--wa-radius-lg);
+    box-shadow: var(--wa-shadow-lg);
+    padding: 1.5rem;
+    max-width: 350px;
+    background-color: var(--wa-white);
+}
+.close-popover {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    color: var(--wa-gray-400);
+    cursor: pointer;
+}
+.popover-contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+.popover-contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    color: var(--wa-gray-900);
+}
+.popover-contact-list .fa-solid {
+    color: var(--wa-blue-600);
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: calc(80vh - 80px);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background-image: linear-gradient(to bottom, var(--wa-blue-50), var(--wa-white));
+    padding: 4rem 0;
+}
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+.hero-content .wa-button-lg {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Section Shared */
+section {
+    padding: 5rem 0;
+}
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+/* About Section */
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+    gap: 3rem;
+}
+.about-image {
+    font-size: 12rem;
+    text-align: center;
+    color: var(--wa-blue-100);
+}
+
+/* Services Section */
+.services-section {
+    background-color: var(--wa-gray-50);
+}
+.services-grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+.service-card {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    position: relative; /* For popular badge */
+}
+.service-card .card-icon {
+    font-size: 2rem;
+    color: var(--wa-blue-600);
+    margin-bottom: 1rem;
+}
+.service-card .price {
+    margin: 1rem 0;
+}
+.service-card .price-amount {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--wa-gray-900);
+}
+.service-card .price-unit {
+    color: var(--wa-gray-400);
+}
+.service-card .wa-button {
+    margin-top: auto; /* Pushes button to bottom */
+}
+.popular-plan {
+    border-color: var(--wa-blue-500);
+    box-shadow: var(--wa-shadow-lg), 0 0 0 3px var(--wa-blue-100);
+}
+.popular-badge {
+    position: absolute;
+    top: -0.75rem;
+    right: 1.5rem;
+    background-color: var(--wa-blue-600);
+    color: var(--wa-white);
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/*
+  MODERN CSS: :has() Pseudo-class
+  This rule targets any `.service-card` that *has* a `.wa-button`
+  that is currently being hovered. This changes the parent
+  card's style based on the state of its child button.
+*/
+.service-card:has(.wa-button:hover) {
+    transform: translateY(-5px);
+    box-shadow: var(--wa-shadow-lg);
+}
+
+/*
+  MODERN CSS: Container Queries
+  These rules are inside media queries, but they query the
+  *container* named 'services-container', not the viewport.
+*/
+@container services-container (max-width: 900px) {
+    .services-grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@container services-container (max-width: 600px) {
+    .services-grid-container {
+        grid-template-columns: 1fr;
+    }
+    /* This changes typography based on container width */
+    .service-card .wa-h4 {
+        font-size: 1.125rem;
+    }
+}
+
+/* Testimonials Section */
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+.testimonial-quote {
+    font-size: 1.125rem;
+    font-style: italic;
+    color: var(--wa-gray-900);
+    margin-bottom: 1.5rem;
+}
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-style: normal;
+    font-weight: 600;
+}
+.testimonial-author img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Contact Section */
+.contact-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+.contact-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+/* Footer */
+.main-footer {
+    background-color: var(--wa-gray-900);
+    color: var(--wa-gray-400);
+    padding-top: 4rem;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 3rem;
+}
+.footer-left .nav-logo {
+    color: var(--wa-white);
+    font-size: 1.25rem;
+}
+.footer-left .logo-svg {
+    color: var(--wa-blue-500);
+}
+.footer-tagline {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+}
+.footer-socials {
+    display: flex;
+    gap: 1rem;
+}
+.footer-socials a {
+    color: var(--wa-gray-400);
+    font-size: 1.25rem;
+}
+.footer-socials a:hover {
+    color: var(--wa-blue-300);
+}
+.footer-bottom {
+    border-top: 1px solid var(--wa-gray-600);
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.875rem;
+}
+
+/* ===== 5. Responsiveness (Media Queries) ===== */
+
+/* Tablet & Smaller Desktop */
+@media (max-width: 992px) {
+    .about-section, .contact-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .about-image {
+        font-size: 8rem;
+    }
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .wa-h1 { font-size: 2.5rem; }
+    .wa-h2 { font-size: 1.75rem; }
+    .wa-text-xl { font-size: 1.125rem; }
+    
+    section { padding: 3rem 0; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background-color: var(--wa-white);
+        border-bottom: 1px solid var(--wa-gray-100);
+        padding: 1rem;
+        gap: 0.5rem;
+        box-shadow: var(--wa-shadow-md);
+    }
+    .nav-links.active {
+        display: flex;
+    }
+    .mobile-menu-toggle {
+        display: block;
+    }
+    .nav-actions .wa-button {
+        display: none; /* Hide 'Contact Us' button, use toggle */
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+}

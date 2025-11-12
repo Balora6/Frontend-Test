@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaFlow - Premium Water Delivery Service</title>
+    
+    <!-- Web Awesome CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.2/css/all.min.css">
+    
+    <style>
+        /* ===== CSS VARIABLES (Web Awesome inspired color system) ===== */
+        :root {
+            --color-primary: #0891b2;
+            --color-primary-dark: #0e7490;
+            --color-secondary: #06b6d4;
+            --color-accent: #22d3ee;
+            --color-text: #0f172a;
+            --color-text-light: #475569;
+            --color-bg: #ffffff;
+            --color-bg-light: #f8fafc;
+            --color-border: #e2e8f0;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-2xl: 4rem;
+            --border-radius: 0.75rem;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--color-text);
+            line-height: 1.6;
+            background: var(--color-bg);
+        }
+
+        /* ===== CONTAINER QUERIES - Modern layout adaptation ===== */
+        .services-grid {
+            container-type: inline-size;
+            container-name: services;
+        }
+
+        /* Container query adjusts card layout based on container width */
+        @container services (min-width: 400px) {
+            .service-card {
+                padding: var(--spacing-lg);
+            }
+            
+            .service-card h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @container services (min-width: 600px) {
+            .service-card .price {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: var(--spacing-sm) 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-lg);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
+            padding: var(--spacing-2xl) var(--spacing-md);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-primary-dark);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-bg-light);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: var(--spacing-2xl) var(--spacing-md);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-primary-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-xl);
+            font-size: 1.125rem;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .about-card {
+            background: var(--color-bg-light);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        /* Using :has() - parent changes style when icon is hovered */
+        .about-card:has(.about-icon:hover) {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            background: white;
+        }
+
+        .about-icon {
+            font-size: 3rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+            transition: transform 0.3s;
+        }
+
+        .about-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services {
+            background: var(--color-bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .service-card {
+            background: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        /* Using :has() - card highlights when button is focused */
+        .service-card:has(button:focus) {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-card.featured {
+            border: 2px solid var(--color-primary);
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: var(--spacing-md);
+            background: var(--color-primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-primary-dark);
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin: var(--spacing-sm) 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--color-text-light);
+        }
+
+        .features {
+            list-style: none;
+            margin: var(--spacing-md) 0;
+        }
+
+        .features li {
+            padding: var(--spacing-xs) 0;
+            color: var(--color-text-light);
+        }
+
+        .features li i {
+            color: var(--color-primary);
+            margin-right: var(--spacing-xs);
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 2rem;
+            color: var(--color-accent);
+            opacity: 0.3;
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+        }
+
+        .testimonial-text {
+            margin-bottom: var(--spacing-md);
+            font-style: italic;
+            color: var(--color-text-light);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+
+        /* ===== CONTACT FORM ===== */
+        .contact {
+            background: var(--color-bg-light);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: var(--spacing-xl) auto 0;
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--spacing-sm);
+            border: 2px solid var(--color-border);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        /* Using :has() - form group highlights when input is focused */
+        .form-group:has(input:focus),
+        .form-group:has(select:focus),
+        .form-group:has(textarea:focus) {
+            transform: translateX(5px);
+        }
+
+        /* ===== POPOVER API STYLES ===== */
+        [popover] {
+            padding: var(--spacing-lg);
+            border: 2px solid var(--color-primary);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            background: white;
+            max-width: 400px;
+        }
+
+        [popover]::backdrop {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(3px);
+        }
+
+        .popover-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .popover-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text-light);
+            transition: color 0.3s;
+        }
+
+        .popover-close:hover {
+            color: var(--color-primary);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--color-primary-dark);
+            color: white;
+            padding: var(--spacing-xl) var(--spacing-md);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .footer-section h3 {
+            margin-bottom: var(--spacing-md);
+            font-size: 1.25rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--color-accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== RESPONSIVE DESIGN - Media Queries ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: var(--spacing-md);
+                box-shadow: var(--shadow-md);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .services-grid,
+            .testimonials-grid,
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <!-- Optimized SVG Logo (minified) -->
+                <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" fill="#0891b2" opacity="0.2"/>
+                    <path d="M20 8c-2 0-4 1-5 2-1 1-1 2-1 3 0 2 1 3 2 4l4 4 4-4c1-1 2-2 2-4 0-1 0-2-1-3-1-1-3-2-5-2z" fill="#0891b2"/>
+                    <ellipse cx="20" cy="28" rx="8" ry="4" fill="#06b6d4" opacity="0.6"/>
+                    <path d="M20 21c-3 0-6 1-6 3s3 3 6 3 6-1 6-3-3-3-6-3z" fill="#0891b2"/>
+                </svg>
+                AquaFlow
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <!-- Hero SVG Illustration (optimized) -->
+            <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 2rem;">
+                <defs>
+                    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#22d3ee;stop-opacity:1"/>
+                        <stop offset="100%" style="stop-color:#0891b2;stop-opacity:1"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="80" fill="url(#waterGrad)" opacity="0.3"/>
+                <path d="M100 40c-15 0-30 10-35 20-5 10-5 20 0 30 5 10 20 20 35 20s30-10 35-20c5-10 5-20 0-30-5-10-20-20-35-20z" fill="url(#waterGrad)"/>
+                <ellipse cx="100" cy="140" rx="50" ry="20" fill="#0891b2" opacity="0.4"/>
+            </svg>
+            
+            <h1>Pure Water, Delivered Fresh</h1>
+            <p>Premium water delivery service bringing crystal-clear hydration directly to your doorstep. Experience the difference of quality water today.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#services" class="btn btn-primary">View Plans</a>
+                <!-- Popover API Implementation - Click to show more info -->
+                <button class="btn btn-secondary" popovertarget="info-popover">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPOVER API - More Info Popover -->
+    <div id="info-popover" popover>
+        <div class="popover-header">
+            <h3 style="margin: 0; color: var(--color-primary);">Why Choose AquaFlow?</h3>
+            <button class="popover-close" popovertarget="info-popover" popovertargetaction="hide">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <p style="margin-bottom: 1rem;">We source our water from pristine natural springs and use advanced purification technology to ensure every drop meets the highest quality standards.</p>
+        <ul style="list-style: none; padding: 0;">
+            <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+                <i class="fas fa-check-circle" style="color: var(--color-primary); margin-right: 0.5rem;"></i>
+                100% Natural Spring Water
+            </li>
+            <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+                <i class="fas fa-check-circle" style="color: var(--color-primary); margin-right: 0.5rem;"></i>
+                Advanced 7-Stage Filtration
+            </li>
+            <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+                <i class="fas fa-check-circle" style="color: var(--color-primary); margin-right: 0.5rem;"></i>
+                Eco-Friendly Packaging
+            </li>
+            <li style="padding: 0.5rem 0;">
+                <i class="fas fa-check-circle" style="color: var(--color-primary); margin-right: 0.5rem;"></i>
+                Same-Day Delivery Available
+            </li>
+        </ul>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Why Choose AquaFlow</h2>
+            <p class="section-subtitle">Hear from satisfied customers who trust AquaFlow for their water needs</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">"AquaFlow has transformed our office hydration. The water quality is exceptional, and the delivery service is always reliable. Our team loves it!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div class="author-info">
+                            <h4>Sarah Mitchell</h4>
+                            <p>Office Manager, TechCorp</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">"The taste difference is remarkable! I've tried many water delivery services, but AquaFlow stands out for its purity and freshness. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JD</div>
+                        <div class="author-info">
+                            <h4>James Davidson</h4>
+                            <p>Fitness Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">"As a mother of three, having fresh water delivered reliably is a lifesaver. The customer service team is amazing and always accommodating with our schedule."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">EC</div>
+                        <div class="author-info">
+                            <h4>Emily Chen</h4>
+                            <p>Homemaker</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get Started Today</h2>
+            <p class="section-subtitle">Subscribe now and receive your first delivery within 24 hours</p>
+            
+            <!-- Using :has() - Form groups animate when inputs are focused -->
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567">
+                </div>
+                
+                <div class="form-group">
+                    <label for="plan">Select Plan</label>
+                    <select id="plan" name="plan" required>
+                        <option value="">Choose a plan...</option>
+                        <option value="basic">Basic Plan - $29/month</option>
+                        <option value="premium">Premium Plan - $49/month</option>
+                        <option value="business">Business Plan - $99/month</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" name="address" rows="3" required placeholder="123 Main St, Apt 4B, City, State ZIP"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Additional Notes (Optional)</label>
+                    <textarea id="notes" name="notes" rows="2" placeholder="Any special delivery instructions..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Subscribe Now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AquaFlow</h3>
+                <p>Delivering pure, fresh water to your doorstep since 2020. Your trusted partner for premium hydration.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Our Plans</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Residential Delivery</a></li>
+                    <li><a href="#">Business Solutions</a></li>
+                    <li><a href="#">Water Quality Reports</a></li>
+                    <li><a href="#">Sustainability Program</a></li>
+                    <li><a href="#">Referral Program</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><i class="fas fa-phone" style="margin-right: 0.5rem;"></i> (555) 123-4567</li>
+                    <li><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> info@aquaflow.com</li>
+                    <li><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i> 123 Water Street, Suite 100</li>
+                    <li style="padding-left: 1.5rem;">Fresh City, FC 12345</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 AquaFlow. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(contactForm);
+            const data = Object.fromEntries(formData);
+            
+            // Show success popover
+            const successPopover = document.createElement('div');
+            successPopover.id = 'success-popover';
+            successPopover.setAttribute('popover', 'manual');
+            successPopover.innerHTML = `
+                <div class="popover-header">
+                    <h3 style="margin: 0; color: var(--color-primary);">
+                        <i class="fas fa-check-circle" style="color: #10b981; margin-right: 0.5rem;"></i>
+                        Subscription Successful!
+                    </h3>
+                    <button class="popover-close" onclick="this.closest('[popover]').hidePopover()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <p style="margin-top: 1rem;">Thank you for subscribing to AquaFlow! We'll contact you shortly to confirm your delivery schedule.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--color-text-light);">
+                    <strong>Your Plan:</strong> ${data.plan}<br>
+                    <strong>Email:</strong> ${data.email}
+                </p>
+            `;
+            document.body.appendChild(successPopover);
+            successPopover.showPopover();
+            
+            // Reset form
+            contactForm.reset();
+            
+            // Auto-hide popover after 5 seconds
+            setTimeout(() => {
+                successPopover.hidePopover();
+                setTimeout(() => successPopover.remove(), 300);
+            }, 5000);
+        });
+
+        // Add scroll effect to navigation
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                nav.style.boxShadow = 'var(--shadow-md)';
+            } else {
+                nav.style.boxShadow = 'var(--shadow-sm)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards for animations
+        document.querySelectorAll('.about-card, .service-card, .testimonial-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>We're committed to delivering the highest quality water with exceptional service</p>
+            
+            <div class="about-content">
+                <!-- Using :has() - These cards change when icon is hovered -->
+                <div class="about-card">
+                    <i class="fas fa-tint about-icon"></i>
+                    <h3>Premium Quality</h3>
+                    <p>Our water undergoes rigorous testing and advanced filtration to ensure purity and taste excellence in every bottle.</p>
+                </div>
+                
+                <div class="about-card">
+                    <i class="fas fa-truck about-icon"></i>
+                    <h3>Fast Delivery</h3>
+                    <p>Same-day and next-day delivery options available. We ensure your water arrives fresh and on time, every time.</p>
+                </div>
+                
+                <div class="about-card">
+                    <i class="fas fa-leaf about-icon"></i>
+                    <h3>Eco-Friendly</h3>
+                    <p>Committed to sustainability with recyclable bottles and carbon-neutral delivery methods for a greener future.</p>
+                </div>
+                
+                <div class="about-card">
+                    <i class="fas fa-headset about-icon"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Our customer service team is always ready to assist you with orders, questions, or any water-related needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION with Container Queries -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Delivery Plans</h2>
+            <p class="section-subtitle">Choose the perfect plan for your hydration needs</p>
+            
+            <!-- Container Queries applied to this grid -->
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Basic Plan</h3>
+                    <div class="price">$29<span>/month</span></div>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> 10 gallons per month</li>
+                        <li><i class="fas fa-check"></i> Standard delivery</li>
+                        <li><i class="fas fa-check"></i> Email support</li>
+                        <li><i class="fas fa-check"></i> Monthly billing</li>
+                    </ul>
+                    <!-- Popover for plan details -->
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" popovertarget="basic-popover">Select Plan</button>
+                </div>
+                
+                <div class="service-card featured">
+                    <span class="badge">Most Popular</span>
+                    <h3>Premium Plan</h3>
+                    <div class="price">$49<span>/month</span></div>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> 25 gallons per month</li>
+                        <li><i class="fas fa-check"></i> Priority delivery</li>
+                        <li><i class="fas fa-check"></i> 24/7 phone support</li>
+                        <li><i class="fas fa-check"></i> Flexible scheduling</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" popovertarget="premium-popover">Select Plan</button>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Business Plan</h3>
+                    <div class="price">$99<span>/month</span></div>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> 60 gallons per month</li>
+                        <li><i class="fas fa-check"></i> Same-day delivery</li>
+                        <li><i class="fas fa-check"></i> Dedicated account manager</li>
+                        <li><i class="fas fa-check"></i> Custom delivery schedule</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" popovertarget="business-popover">Select Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan Details Popovers -->
+    <div id="basic-popover" popover>
+        <div class="popover-header">
+            <h3 style="margin: 0;">Basic Plan Details</h3>
+            <button class="popover-close" popovertarget="basic-popover" popovertargetaction="hide"><i class="fas fa-times"></i></button>
+        </div>
+        <p>Perfect for individuals or small households. Get started with fresh water delivery today!</p>
+        <a href="#contact" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: 1rem;">Get Started</a>
+    </div>
+
+    <div id="premium-popover" popover>
+        <div class="popover-header">
+            <h3 style="margin: 0;">Premium Plan Details</h3>
+            <button class="popover-close" popovertarget="premium-popover" popovertargetaction="hide"><i class="fas fa-times"></i></button>
+        </div>
+        <p>Our most popular choice! Ideal for families who want reliable water delivery with premium service.</p>
+        <a href="#contact" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: 1rem;">Get Started</a>
+    </div>
+
+    <div id="business-popover" popover>
+        <div class="popover-header">
+            <h3 style="margin: 0;">Business Plan Details</h3>
+            <button class="popover-close" popovertarget="business-popover" popovertargetaction="hide"><i class="fas fa-times"></i></button>
+        </div>
+        <p>Designed for offices and businesses. Keep your team hydrated with our comprehensive business solution.</p>
+        <a href="#contact" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: 1rem;">Get Started</a>
+    </div>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-subtitle">

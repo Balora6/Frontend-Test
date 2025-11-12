@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>AquaFlow — Clean & Fast Water Delivery</title>
+
+    <!-- Web Awesome theme + utilities (official CDN) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/styles/themes/default.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/styles/native.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/styles/utilities.css"
+    />
+
+    <!-- Web Awesome components (via dist-cdn). We cherry-pick what we use. -->
+    <script type="module">
+      import 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/components/icon/icon.js';
+      import 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/components/button/button.js';
+      import 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/components/input/input.js';
+      import 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/components/textarea/textarea.js';
+      import 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/components/card/card.js';
+      import 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/components/popover/popover.js';
+    </script>
+
+    <style>
+      /* ========= Root tokens & app theme tweaks (using Web Awesome tokens) ========= */
+      :root {
+        /* Brand hues using WA color scales (docs show --wa-color-blue-XX & semantic brand tokens) */
+        --brand: var(--wa-color-blue-60);
+        --brand-quiet: var(--wa-color-brand-fill-quiet);
+        --brand-on: var(--wa-color-brand-on-normal);
+
+        /* Layout helpers */
+        --section-py: clamp(3rem, 6vw, 6rem);
+        --content-max: 1120px;
+      }
+
+      /* Base page styling */
+      html, body {
+        background: linear-gradient(
+            180deg,
+            var(--wa-color-blue-95),
+            var(--wa-color-blue-90)
+          )
+          fixed;
+        color: var(--wa-color-text-normal);
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial,
+          sans-serif;
+        line-height: 1.6;
+      }
+
+      /* ========= Layout containers ========= */
+      .container {
+        width: min(100% - 2rem, var(--content-max));
+        margin-inline: auto;
+      }
+      section {
+        padding-block: var(--section-py);
+      }
+
+      /* ========= Header / Nav ========= */
+      header.site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(140%) blur(8px);
+        background: color-mix(
+          in oklab,
+          var(--wa-color-surface-default) 85%,
+          white
+        );
+        border-bottom: 1px solid var(--wa-color-surface-border);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 0.75rem;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        text-decoration: none;
+        color: inherit;
+      }
+      .brand-name {
+        font-weight: 700;
+        letter-spacing: 0.3px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--wa-color-text-normal);
+        padding: 0.35rem 0.5rem;
+        border-radius: 0.5rem;
+      }
+      .nav-cta {
+        display: inline-flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      /* :has() — highlight the nav bar when any link is hovered/focused */
+      /* (Modern selector applied to the parent based on children state) */
+      .nav:has(a:hover),
+      .nav:has(a:focus-visible) {
+        background: var(--wa-color-surface-raised);
+      }
+
+      /* ========= Hero ========= */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: clamp(1rem, 3vw, 2rem);
+        align-items: center;
+        padding-block: clamp(2rem, 5vw, 5rem);
+      }
+      .hero h1 {
+        line-height: 1.1;
+        font-size: clamp(2rem, 5vw, 3.25rem);
+        margin: 0 0 0.75rem;
+      }
+      .hero p {
+        margin: 0 0 1.25rem;
+        color: var(--wa-color-text-quiet);
+        font-size: clamp(1rem, 1.25vw, 1.125rem);
+      }
+      .hero-cta {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .hero-art {
+        justify-self: end;
+        inline-size: min(520px, 95%);
+      }
+      .logo-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 999px;
+        background: var(--wa-color-brand-fill-quiet);
+        color: var(--wa-color-brand-on-quiet);
+        font-weight: 600;
+      }
+
+      /* ========= Services (plans) ========= */
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(1rem, 2vw, 1.25rem);
+      }
+      .plan {
+        /* Container Queries target this card */
+        container-type: inline-size; /* CQ: enable size containment */
+        container-name: plan;
+        border-radius: 1rem;
+        background: var(--wa-color-surface-default);
+        border: 1px solid var(--wa-color-surface-border);
+        transition: translate 200ms ease, box-shadow 200ms ease;
+      }
+      .plan:hover {
+        translate: 0 -6px;
+        box-shadow: 0 10px 30px color-mix(
+          in oklab,
+          var(--wa-color-shadow),
+          transparent 70%
+        );
+      }
+      .plan .price {
+        font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+        font-weight: 800;
+        color: var(--brand);
+      }
+      .plan .features {
+        display: grid;
+        gap: 0.5rem;
+        margin: 0;
+        padding-left: 1.1rem;
+      }
+
+      /* Container Queries — adapt inner typography/layout by card width */
+      @container plan (max-width: 320px) {
+        .plan .price { font-size: 1.4rem; }
+        .plan .features { gap: 0.35rem; }
+      }
+      @container plan (min-width: 480px) {
+        .plan .price { font-size: 2.4rem; }
+      }
+
+      /* :has() — de-emphasize other cards when one is hovered */
+      .plans:has(.plan:hover) .plan:not(:hover) {
+        opacity: 0.75;
+        filter: saturate(0.9);
+      }
+
+      /* ========= Testimonials ========= */
+      .testimonials {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1rem, 2vw, 1.25rem);
+      }
+
+      /* ========= Contact ========= */
+      form.contact {
+        display: grid;
+        gap: 1rem;
+        max-width: 720px;
+        margin-inline: auto;
+        background: var(--wa-color-surface-default);
+        border: 1px solid var(--wa-color-surface-border);
+        border-radius: 1rem;
+        padding: clamp(1rem, 3vw, 2rem);
+      }
+      .field {
+        display: grid;
+        gap: 0.5rem;
+      }
+      /* :has() — emphasize a field's parent when a control is focused */
+      .field:has(input:focus-visible),
+      .field:has(textarea:focus-visible) {
+        outline: 2px solid var(--wa-color-focus);
+        outline-offset: 2px;
+        border-radius: 0.75rem;
+      }
+
+      /* ========= Footer ========= */
+      footer {
+        color: var(--wa-color-text-quiet);
+        border-top: 1px solid var(--wa-color-surface-border);
+        background: var(--wa-color-surface-lowered);
+      }
+
+      /* ========= Media Queries (responsive) ========= */
+      @media (max-width: 1000px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .hero-art { justify-self: center; }
+        .plans { grid-template-columns: repeat(2, 1fr); }
+        .testimonials { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 640px) {
+        .plans,
+        .testimonials { grid-template-columns: 1fr; }
+        .nav-links { display: none; } /* simple mobile nav for brevity */
+      }
+
+      /* ========= Small utility to visually tighten cards ========= */
+      .card-body {
+        display: grid;
+        gap: 0.75rem;
+        padding: 1.25rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ========== Header / Navigation ========== -->
+    <header class="site-header">
+      <div class="container nav" role="navigation" aria-label="Primary">
+        <a class="brand" href="#" aria-label="AquaFlow home">
+          <!-- Optimized inline SVG logo (minified paths, fill=currentColor) -->
+          <svg
+            class="logo"
+            width="28"
+            height="28"
+            viewBox="0 0 64 64"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <!-- Simple droplet + wave; paths are minified & using currentColor -->
+            <path
+              d="M32 6c8 10 14 17 14 26 0 8-6 14-14 14s-14-6-14-14c0-9 6-16 14-26Z"
+              fill="currentColor"
+              opacity=".92"
+            />
+            <path
+              d="M12 50c4 3 8 4 12 4s8-1 12-4 8-4 16-2c-6 4-12 8-28 8S6 52 4 48c4 0 6 .5 8 2Z"
+              fill="currentColor"
+              opacity=".14"
+            />
+          </svg>
+          <span class="brand-name">AquaFlow</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#services">Plans</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-cta">
+          <wa-button id="moreInfoBtn" variant="neutral">More info</wa-button>
+          <wa-button variant="primary" id="contactNativeBtn">
+            <wa-icon name="truck-droplet" slot="start"></wa-icon>
+            Order now
+          </wa-button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Native Popover API (modern browsers) tied to the "More info" button -->
+    <!-- We demonstrate the platform Popover API; the target is below. -->
+    <div id="moreInfoPopover" popover>
+      <div style="display:grid;gap:.5rem;inline-size:min(36ch, 90vw)">
+        <strong>How AquaFlow works</strong>
+        <p style="margin:0;color:var(--wa-color-text-quiet)">
+          Choose a plan, set your delivery schedule, and our couriers bring
+          purified water to your door. You can skip or reschedule anytime.
+        </p>
+        <button
+          class="wa-button"
+          data-close
+          style="justify-self:start;padding:.5rem .75rem;border:1px solid var(--wa-color-surface-border);background:var(--wa-color-surface-default);border-radius:.5rem;cursor:pointer"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+    <!-- (Popover API used here: popovertarget attribute is added by JS for WA button) -->
+
+    <!-- ========== Hero ========== -->
+    <section class="container hero" id="hero">
+      <div>
+        <span class="logo-badge"
+          ><wa-icon name="droplet"></wa-icon> Fresh. Fast. Reliable.</span
+        >
+        <h1>Crystal-clear water, delivered on your schedule.</h1>
+        <p>
+          AquaFlow is a modern water delivery service with flexible plans,
+          eco-friendly bottles, and real-time order tracking.
+        </p>
+
+        <div class="hero-cta">
+          <!-- Web Awesome Popover (component) for Contact — rich, accessible popover -->
+          <!-- Using wa-popover correctly with a for="anchorID" per docs -->
+          <wa-popover for="contactPopoverBtn" placement="bottom" style="--max-width: 32ch">
+            <div class="wa-stack wa-gap-s">
+              <strong>Talk to us</strong>
+              <wa-button size="small" href="#contact" variant="primary" data-popover="close">
+                <wa-icon name="envelope" slot="start"></wa-icon>
+                Open contact form
+              </wa-button>
+              <wa-button size="small" variant="neutral" data-popover="close">Close</wa-button>
+            </div>
+          </wa-popover>
+
+          <wa-button id="contactPopoverBtn" variant="primary" size="large">
+            <wa-icon name="phone" slot="start"></wa-icon>
+            Contact us
+          </wa-button>
+
+          <wa-button variant="neutral" size="large" href="#services">
+            <wa-icon name="list" slot="start"></wa-icon>
+            See plans
+          </wa-button>
+        </div>
+      </div>
+
+      <!-- Decorative/semantic inline SVG illustration (minified) -->
+      <div class="hero-art" aria-hidden="true">
+        <svg
+          viewBox="0 0 640 480"
+          width="100%"
+          height="100%"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Flowing water illustration"
+        >
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--wa-color-blue-90)" />
+              <stop offset="1" stop-color="var(--wa-color-blue-80)" />
+            </linearGradient>
+          </defs>
+          <rect width="640" height="480" fill="url(#g)" rx="24" ry="24" />
+          <path
+            d="M0 300C120 260 200 340 320 310s200-100 320-90v260H0Z"
+            fill="white"
+            opacity=".75"
+          />
+          <path
+            d="M0 350c110-30 190 50 320 20s200-120 320-70v180H0Z"
+            fill="#fff"
+            opacity=".55"
+          />
+          <g fill="currentColor" opacity=".2">
+            <circle cx="120" cy="120" r="6" />
+            <circle cx="520" cy="100" r="8" />
+            <circle cx="440" cy="180" r="5" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========== About ========== -->
+    <section id="about" class="container">
+      <div class="wa-stack wa-gap-m">
+        <h2 class="wa-heading-xl">About AquaFlow</h2>
+        <p class="wa-text">
+          We source, purify, and deliver premium water using energy-efficient
+          logistics and reusable containers. Our mission is to keep you
+          hydrated while reducing plastic waste.
+        </p>
+        <div class="wa-grid wa-gap-m" style="--min-column-size: 22ch;">
+          <wa-card>
+            <div class="card-body">
+              <wa-icon name="shield-check" style="font-size:1.5rem;color:var(--brand)"></wa-icon>
+              <strong>Certified Purity</strong>
+              <p class="wa-text-quiet">Multi-stage filtration and lab tests.</p>
+            </div>
+          </wa-card>
+          <wa-card>
+            <div class="card-body">
+              <wa-icon name="leaf" style="font-size:1.5rem;color:var(--brand)"></wa-icon>
+              <strong>Eco-friendly</strong>
+              <p class="wa-text-quiet">Reusable bottles and optimized routes.</p>
+            </div>
+          </wa-card>
+          <wa-card>
+            <div class="card-body">
+              <wa-icon name="stopwatch" style="font-size:1.5rem;color:var(--brand)"></wa-icon>
+              <strong>On-time Delivery</strong>
+              <p class="wa-text-quiet">Flexible schedules that fit your life.</p>
+            </div>
+          </wa-card>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Services / Plans ========== -->
+    <section id="services" class="container">
+      <div class="wa-stack wa-gap-m">
+        <h2 class="wa-heading-xl">Flexible delivery plans</h2>
+        <div class="plans">
+          <!-- Plan A -->
+          <article class="plan">
+            <div class="card-body">
+              <div class="wa-cluster wa-gap-s">
+                <wa-icon name="droplet" style="font-size:1.4rem;color:var(--brand)"></wa-icon>
+                <strong>Starter</strong>
+              </div>
+              <div class="price">$12<span class="wa-text-quiet">/week</span></div>
+              <ul class="features">
+                <li>1× 19L bottle</li>
+                <li>Eco pickup included</li>
+                <li>Email reminders</li>
+              </ul>
+              <wa-button variant="primary">Choose Starter</wa-button>
+            </div>
+          </article>
+
+          <!-- Plan B -->
+          <article class="plan" style="border:2px solid var(--brand)">
+            <div class="card-body">
+              <div class="wa-cluster wa-gap-s">
+                <wa-icon name="bottle-water" style="font-size:1.4rem;color:var(--brand)"></wa-icon>
+                <strong>Family</strong>
+              </div>
+              <div class="price">$20<span class="wa-text-quiet">/week</span></div>
+              <ul class="features">
+                <li>2× 19L bottles</li>
+                <li>Priority delivery</li>
+                <li>SMS updates</li>
+              </ul>
+              <wa-button variant="primary">Choose Family</wa-button>
+            </div>
+          </article>
+
+          <!-- Plan C -->
+          <article class="plan">
+            <div class="card-body">
+              <div class="wa-cluster wa-gap-s">
+                <wa-icon name="building" style="font-size:1.4rem;color:var(--brand)"></wa-icon>
+                <strong>Office</strong>
+              </div>
+              <div class="price">$58<span class="wa-text-quiet">/month</span></div>
+              <ul class="features">
+                <li>6× 19L bottles</li>
+                <li>Courier scheduling</li>
+                <li>Invoice billing</li>
+              </ul>
+              <wa-button variant="primary">Choose Office</wa-button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Testimonials ========== -->
+    <section id="testimonials" class="container">
+      <div class="wa-stack wa-gap-m">
+        <h2 class="wa-heading-xl">What customers say</h2>
+        <div class="testimonials">
+          <wa-card>
+            <div class="card-body">
+              <wa-icon name="star" style="color:var(--wa-color-warning-fill-normal)"></wa-icon>
+              <p class="wa-text">
+                “Super reliable and the water tastes great. We switched from
+                store pickups and never looked back.”
+              </p>
+              <small class="wa-text-quiet">— Helena, Freelancer</small>
+            </div>
+          </wa-card>
+          <wa-card>
+            <div class="card-body">
+              <wa-icon name="star" style="color:var(--wa-color-warning-fill-normal)"></wa-icon>
+              <p class="wa-text">
+                “Easy scheduling, friendly couriers, and reusable bottles —
+                exactly what our office needed.”
+              </p>
+              <small class="wa-text-quiet">— Marcus, Team Lead</small>
+            </div>
+          </wa-card>
+          <wa-card>
+            <div class="card-body">
+              <wa-icon name="star" style="color:var(--wa-color-warning-fill-normal)"></wa-icon>
+              <p class="wa-text">
+                “The subscription is flexible and affordable. Our family always
+                has fresh water on hand.”
+              </p>
+              <small class="wa-text-quiet">— Priya, Parent</small>
+            </div>
+          </wa-card>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Contact / Subscribe ========== -->
+    <section id="contact" class="container">
+      <div class="wa-stack wa-gap-m">
+        <h2 class="wa-heading-xl">Get in touch</h2>
+
+        <!-- Contact popover via native Popover API (secondary entry point) -->
+        <div class="wa-cluster wa-gap-s">
+          <button
+            id="contactInfoBtn"
+            class="wa-button"
+            popovertarget="contactInfoPopover"
+            style="padding:.6rem .9rem;border:1px solid var(--wa-color-surface-border);background:var(--wa-color-surface-default);border-radius:.5rem;cursor:pointer"
+          >
+            <wa-icon name="circle-info" style="margin-right:.5rem"></wa-icon>
+            Delivery areas
+          </button>
+
+          <div id="contactInfoPopover" popover>
+            <div style="display:grid;gap:.5rem;inline-size:min(38ch, 90vw)">
+              <strong>We currently serve:</strong>
+              <ul style="margin:0;padding-left:1.1rem">
+                <li>City Center & Northside</li>
+                <li>Tech Park & Riverside</li>
+                <li>Airport district</li>
+              </ul>
+              <button class="wa-button" data-close style="justify-self:start;padding:.5rem .75rem;border:1px solid var(--wa-color-surface-border);background:var(--wa-color-surface-default);border-radius:.5rem;cursor:pointer">Close</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact" aria-labelledby="contactTitle">
+          <h3 id="contactTitle" class="wa-heading-l">Send a message</h3>
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <wa-input id="name" name="name" placeholder="Jane Doe" required></wa-input>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <wa-input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              required
+            ></wa-input>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <wa-textarea
+              id="message"
+              name="message"
+              placeholder="I'd like to set up a weekly delivery..."
+              rows="4"
+              required
+            ></wa-textarea>
+          </div>
+
+          <div class="wa-cluster wa-justify-end">
+            <wa-button type="submit" variant="primary">
+              <wa-icon name="paper-plane" slot="start"></wa-icon>
+              Send
+            </wa-button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== Footer ========== -->
+    <footer>
+      <div class="container wa-stack wa-gap-s" style="padding-block:1.5rem">
+        <div class="wa-cluster wa-gap-s">
+          <wa-icon name="droplet"></wa-icon>
+          <strong>AquaFlow</strong>
+        </div>
+        <small>
+          © <span id="year"></span> AquaFlow. All rights reserved.
+          • Purity you can taste.
+        </small>
+      </div>
+    </footer>
+
+    <script>
+      // ========= Native Popover API wiring (platform feature) =========
+      // Tie the WA "More info" button to the native popover target programmatically.
+      // Using popovertarget programmatically allows us to keep WA button semantics.
+      const moreInfoBtn = document.getElementById('moreInfoBtn');
+      const moreInfoPopover = document.getElementById('moreInfoPopover');
+      if (moreInfoBtn && moreInfoPopover) {
+        moreInfoBtn.setAttribute('popovertarget', 'moreInfoPopover');
+      }
+      // Close handlers for native popovers
+      document.addEventListener('click', (e) => {
+        if (e.target && e.target.matches('[data-close]')) {
+          const pop = e.target.closest('[popover]');
+          if (pop) pop.hidePopover?.();
+        }
+      });
+
+      // Add a11y focus to contact button that uses native popover
+      const infoBtn = document.getElementById('contactInfoBtn');
+      const infoPop = document.getElementById('contactInfoPopover');
+      infoPop?.addEventListener('toggle', (ev) => {
+        if (ev.newState === 'open') infoPop.querySelector('button')?.focus();
+      });
+
+      // ========= Minor UX helpers =========
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Smooth-scroll for internal anchors (progressive enhancement)
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    </script>
+  </body>
+</html>

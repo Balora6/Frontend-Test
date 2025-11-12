@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="description" content="AquaFlow - Premium water delivery service. Fresh, pure water delivered to your doorstep." />
+    <title>AquaFlow — Premium Water Delivery Service</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/styles/themes/default.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/styles/native.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/styles/utilities.css"
+    />
+
+    <script type="module">
+      import 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/components/icon/icon.js';
+      import 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/components/button/button.js';
+      import 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/components/input/input.js';
+      import 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/components/textarea/textarea.js';
+      import 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/components/card/card.js';
+      import 'https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.0.0/dist-cdn/components/popover/popover.js';
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <header class="site-header" role="banner">
+      <div class="container nav" role="navigation" aria-label="Primary">
+        <a class="brand" href="#" aria-label="AquaFlow home">
+          <svg
+            class="logo"
+            width="32"
+            height="32"
+            viewBox="0 0 64 64"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M32 6c8 10 14 17 14 26 0 8-6 14-14 14s-14-6-14-14c0-9 6-16 14-26Z"
+              fill="currentColor"
+              opacity=".92"
+            />
+            <path
+              d="M12 50c4 3 8 4 12 4s8-1 12-4 8-4 16-2c-6 4-12 8-28 8S6 52 4 48c4 0 6 .5 8 2Z"
+              fill="currentColor"
+              opacity=".14"
+            />
+          </svg>
+          <span>AquaFlow</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#services">Plans</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-cta">
+          <wa-button id="moreInfoBtn" variant="neutral" size="small">
+            <wa-icon name="circle-info" slot="start"></wa-icon>
+            More info
+          </wa-button>
+          <wa-button variant="primary" id="contactNativeBtn" size="small">
+            <wa-icon name="truck-droplet" slot="start"></wa-icon>
+            Order now
+          </wa-button>
+          <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+            <wa-icon name="bars" style="font-size: 1.5rem;"></wa-icon>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="moreInfoPopover" popover>
+      <div class="popover-header">
+        <strong>How AquaFlow Works</strong>
+        <button class="popover-close" popovertarget="moreInfoPopover" popovertargetaction="hide" aria-label="Close">
+          <wa-icon name="xmark"></wa-icon>
+        </button>
+      </div>
+      <div style="display:grid;gap:1rem">
+        <p style="margin:0;color:var(--wa-color-text-quiet)">
+          Choose a plan, set your delivery schedule, and our couriers bring
+          purified water to your door. You can skip or reschedule anytime.
+        </p>
+        <ul style="margin:0;padding-left:1.25rem;display:grid;gap:0.5rem;color:var(--wa-color-text-quiet)">
+          <li>Flexible scheduling</li>
+          <li>Real-time tracking</li>
+          <li>Eco-friendly packaging</li>
+          <li>24/7 customer support</li>
+        </ul>
+        <wa-button variant="primary" size="small" href="#contact" popovertarget="moreInfoPopover" popovertargetaction="hide">
+          Get Started
+        </wa-button>
+      </div>
+    </div>
+
+    <section class="container hero" id="hero">
+      <div class="hero-content">
+        <span class="hero-badge">
+          <wa-icon name="droplet"></wa-icon>
+          Fresh. Fast. Reliable.
+        </span>
+        <h1>Crystal-clear water, delivered on your schedule.</h1>
+        <p>
+          AquaFlow is a modern water delivery service with flexible plans,
+          eco-friendly bottles, and real-time order tracking. Experience the
+          difference of premium hydration.
+        </p>
+
+        <div class="hero-cta">
+          <wa-popover for="contactPopoverBtn" placement="bottom" style="--max-width: 36ch">
+            <div class="wa-stack wa-gap-s">
+              <strong>Get in Touch</strong>
+              <p style="margin:0;color:var(--wa-color-text-quiet);font-size:0.875rem">
+                Our team is ready to help you get started.
+              </p>
+              <wa-button size="small" href="#contact" variant="primary" data-popover="close">
+                <wa-icon name="envelope" slot="start"></wa-icon>
+                Open contact form
+              </wa-button>
+              <wa-button size="small" variant="neutral" data-popover="close">Close</wa-button>
+            </div>
+          </wa-popover>
+
+          <wa-button id="contactPopoverBtn" variant="primary" size="large">
+            <wa-icon name="phone" slot="start"></wa-icon>
+            Contact us
+          </wa-button>
+
+          <wa-button variant="neutral" size="large" href="#services">
+            <wa-icon name="list" slot="start"></wa-icon>
+            See plans
+          </wa-button>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg
+          viewBox="0 0 640 480"
+          width="100%"
+          height="100%"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Flowing water illustration"
+        >
+          <defs>
+            <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="var(--wa-color-blue-90)" />
+              <stop offset="100%" stop-color="var(--wa-color-blue-80)" />
+            </linearGradient>
+          </defs>
+          <rect width="640" height="480" fill="url(#waterGrad)" rx="24" ry="24" />
+          <path
+            d="M0 300C120 260 200 340 320 310s200-100 320-90v260H0Z"
+            fill="white"
+            opacity=".75"
+          />
+          <path
+            d="M0 350c110-30 190 50 320 20s200-120 320-70v180H0Z"
+            fill="#fff"
+            opacity=".55"
+          />
+          <g fill="currentColor" opacity=".2">
+            <circle cx="120" cy="120" r="6" />
+            <circle cx="520" cy="100" r="8" />
+            <circle cx="440" cy="180" r="5" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <div class="section-header">
+        <h2>Why Choose AquaFlow</h2>
+        <p>
+          We source, purify, and deliver premium water using energy-efficient
+          logistics and reusable containers. Our mission is to keep you
+          hydrated while reducing plastic waste.
+        </p>
+      </div>
+      <div class="about-grid">
+        <wa-card class="about-card">
+          <div class="card-body">
+            <wa-icon name="shield-check" class="about-icon" style="font-size:2rem;color:var(--brand)"></wa-icon>
+            <h3>Certified Purity</h3>
+            <p class="wa-text-quiet">Multi-stage filtration and regular lab tests ensure every drop meets the highest standards.</p>
+          </div>
+        </wa-card>
+        <wa-card class="about-card">
+          <div class="card-body">
+            <wa-icon name="leaf" class="about-icon" style="font-size:2rem;color:var(--brand)"></wa-icon>
+            <h3>Eco-Friendly</h3>
+            <p class="wa-text-quiet">Reusable bottles and optimized delivery routes minimize our environmental impact.</p>
+          </div>
+        </wa-card>
+        <wa-card class="about-card">
+          <div class="card-body">
+            <wa-icon name="stopwatch" class="about-icon" style="font-size:2rem;color:var(--brand)"></wa-icon>
+            <h3>On-time Delivery</h3>
+            <p class="wa-text-quiet">Flexible schedules that fit your life. Skip or reschedule deliveries with ease.</p>
+          </div>
+        </wa-card>
+        <wa-card class="about-card">
+          <div class="card-body">
+            <wa-icon name="headset" class="about-icon" style="font-size:2rem;color:var(--brand)"></wa-icon>
+            <h3>24/7 Support</h3>
+            <p class="wa-text-quiet">Our customer service team is always ready to assist with any questions or concerns.</p>
+          </div>
+        </wa-card>
+      </div>
+    </section>
+
+    <section id="services" class="container">
+      <div class="section-header">
+        <h2>Flexible Delivery Plans</h2>
+        <p>
+          Choose the perfect plan for your hydration needs. All plans include
+          free delivery and flexible scheduling.
+        </p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="card-body">
+            <div class="wa-cluster wa-gap-s">
+              <wa-icon name="droplet" style="font-size:1.5rem;color:var(--brand)"></wa-icon>
+              <strong style="font-size:1.25rem">Starter</strong>
+            </div>
+            <div class="price">$12<span class="wa-text-quiet" style="font-size:1rem;font-weight:400">/week</span></div>
+            <ul class="features">
+              <li>1× 19L bottle</li>
+              <li>Eco pickup included</li>
+              <li>Email reminders</li>
+              <li>Basic support</li>
+            </ul>
+            <wa-button variant="primary" style="width:100%">Choose Starter</wa-button>
+          </div>
+        </article>
+
+        <article class="plan featured">
+          <span class="plan-badge">Most Popular</span>
+          <div class="card-body">
+            <div class="wa-cluster wa-gap-s">
+              <wa-icon name="bottle-water" style="font-size:1.5rem;color:var(--brand)"></wa-icon>
+              <strong style="font-size:1.25rem">Family</strong>
+            </div>
+            <div class="price">$20<span class="wa-text-quiet" style="font-size:1rem;font-weight:400">/week</span></div>
+            <ul class="features">
+              <li>2× 19L bottles</li>
+              <li>Priority delivery</li>
+              <li>SMS updates</li>
+              <li>24/7 support</li>
+            </ul>
+            <wa-button variant="primary" style="width:100%">Choose Family</wa-button>
+          </div>
+        </article>
+
+        <article class="plan">
+          <div class="card-body">
+            <div class="wa-cluster wa-gap-s">
+              <wa-icon name="building" style="font-size:1.5rem;color:var(--brand)"></wa-icon>
+              <strong style="font-size:1.25rem">Office</strong>
+            </div>
+            <div class="price">$58<span class="wa-text-quiet" style="font-size:1rem;font-weight:400">/month</span></div>
+            <ul class="features">
+              <li>6× 19L bottles</li>
+              <li>Courier scheduling</li>
+              <li>Invoice billing</li>
+              <li>Dedicated manager</li>
+            </ul>
+            <wa-button variant="primary" style="width:100%">Choose Office</wa-button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="testimonials" class="container">
+      <div class="section-header">
+        <h2>What Customers Say</h2>
+        <p>
+          Don't just take our word for it. Here's what our satisfied customers
+          have to say about AquaFlow.
+        </p>
+      </div>
+      <div class="testimonials">
+        <wa-card class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 stars">
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+          </div>
+          <p class="wa-text">
+            "Super reliable and the water tastes great. We switched from
+            store pickups and never looked back. The delivery is always on time!"
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">HS</div>
+            <div>
+              <strong>Helena Smith</strong>
+              <p class="wa-text-quiet" style="margin:0;font-size:0.875rem">Freelancer</p>
+            </div>
+          </div>
+        </wa-card>
+        <wa-card class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 stars">
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+          </div>
+          <p class="wa-text">
+            "Easy scheduling, friendly couriers, and reusable bottles —
+            exactly what our office needed. The team loves it!"
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MT</div>
+            <div>
+              <strong>Marcus Thompson</strong>
+              <p class="wa-text-quiet" style="margin:0;font-size:0.875rem">Team Lead</p>
+            </div>
+          </div>
+        </wa-card>
+        <wa-card class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 stars">
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+            <wa-icon name="star" style="font-size:1.25rem"></wa-icon>
+          </div>
+          <p class="wa-text">
+            "The subscription is flexible and affordable. Our family always
+            has fresh water on hand. Highly recommend!"
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">PC</div>
+            <div>
+              <strong>Priya Chen</strong>
+              <p class="wa-text-quiet" style="margin:0;font-size:0.875rem">Parent</p>
+            </div>
+          </div>
+        </wa-card>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="section-header">
+        <h2>Get in Touch</h2>
+        <p>
+          Ready to get started? Fill out the form below and we'll contact you
+          to set up your first delivery.
+        </p>
+      </div>
+
+      <div class="wa-cluster wa-gap-s" style="justify-content:center;margin-bottom:1rem">
+        <button
+          id="contactInfoBtn"
+          class="wa-button"
+          popovertarget="contactInfoPopover"
+          style="padding:.6rem 1rem;border:1px solid var(--wa-color-surface-border);background:var(--wa-color-surface-default);border-radius:.5rem;cursor:pointer"
+        >
+          <wa-icon name="circle-info" style="margin-right:.5rem"></wa-icon>
+          Delivery areas
+        </button>
+
+        <div id="contactInfoPopover" popover>
+          <div class="popover-header">
+            <strong>We Currently Serve</strong>
+            <button class="popover-close" popovertarget="contactInfoPopover" popovertargetaction="hide" aria-label="Close">
+              <wa-icon name="xmark"></wa-icon>
+            </button>
+          </div>
+          <div style="display:grid;gap:.75rem">
+            <ul style="margin:0;padding-left:1.25rem;display:grid;gap:0.5rem">
+              <li>City Center & Northside</li>
+              <li>Tech Park & Riverside</li>
+              <li>Airport district</li>
+              <li>Suburban areas (by request)</li>
+            </ul>
+            <p style="margin:0;font-size:0.875rem;color:var(--wa-color-text-quiet)">
+              Don't see your area? Contact us and we'll see what we can do!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact" aria-labelledby="contactTitle" id="contactForm">
+        <h3 id="contactTitle" class="wa-heading-l">Send a Message</h3>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <wa-input id="name" name="name" placeholder="Jane Doe" required></wa-input>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <wa-input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            required
+          ></wa-input>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone (optional)</label>
+          <wa-input
+            id="phone"
+            name="phone"
+            type="tel"
+            placeholder="(555) 123-4567"
+          ></wa-input>
+        </div>
+
+        <div class="field">
+          <label for="plan">Select Plan</label>
+          <wa-input
+            id="plan"
+            name="plan"
+            list="plans-list"
+            placeholder="Choose a plan..."
+            required
+          ></wa-input>
+          <datalist id="plans-list">
+            <option value="Starter - $12/week">
+            <option value="Family - $20/week">
+            <option value="Office - $58/month">
+          </datalist>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <wa-textarea
+            id="message"
+            name="message"
+            placeholder="I'd like to set up a weekly delivery..."
+            rows="4"
+            required
+          ></wa-textarea>
+        </div>
+
+        <div class="wa-cluster wa-justify-end">
+          <wa-button type="submit" variant="primary">
+            <wa-icon name="paper-plane" slot="start"></wa-icon>
+            Send Message
+          </wa-button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="wa-cluster wa-gap-s" style="margin-bottom:1rem">
+              <wa-icon name="droplet" style="font-size:1.5rem;color:var(--brand)"></wa-icon>
+              <strong style="font-size:1.25rem">AquaFlow</strong>
+            </div>
+            <p class="wa-text-quiet" style="margin:0">
+              Delivering pure, fresh water to your doorstep. Your trusted
+              partner for premium hydration.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#services">Our Plans</a></li>
+              <li><a href="#testimonials">Testimonials</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="#services">Residential Delivery</a></li>
+              <li><a href="#services">Business Solutions</a></li>
+              <li><a href="#contact">Water Quality Reports</a></li>
+              <li><a href="#contact">Sustainability Program</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Contact Info</h3>
+            <ul>
+              <li>
+                <wa-icon name="phone" style="margin-right:0.5rem"></wa-icon>
+                (555) 123-4567
+              </li>
+              <li>
+                <wa-icon name="envelope" style="margin-right:0.5rem"></wa-icon>
+                info@aquaflow.com
+              </li>
+              <li>
+                <wa-icon name="location-dot" style="margin-right:0.5rem"></wa-icon>
+                123 Water Street, Suite 100
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p style="margin:0">
+            © <span id="year"></span> AquaFlow. All rights reserved.
+            • Purity you can taste.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+

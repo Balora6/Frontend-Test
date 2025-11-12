@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaFlow - Pure Water, Delivered.</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="contact-popover" popover class="wa-popover">
+        <button popovertarget="contact-popover" popovertargetaction="hide" class="close-popover">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 class="wa-h5">Get in Touch</h3>
+        <p>Our team is ready to help.</p>
+        <ul class="popover-contact-list">
+            <li><i class="fa-solid fa-phone"></i> (555) 123-4567</li>
+            <li><i class="fa-solid fa-envelope"></i> help@aquaflow.com</li>
+        </ul>
+        <a href="#contact" class="wa-button wa-button-secondary wa-button-small" popovertarget="contact-popover" popovertargetaction="hide">
+            Or use our contact form
+        </a>
+    </div>
+
+    <header class="main-header">
+        <nav class="main-nav wa-container">
+            <a href="#" class="nav-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="logo-svg" fill="currentColor">
+                    <path d="M12 2c-5.3 0-9.8 3.9-10.8 9.1-.1.4 0 .8.2 1.1.2.3.6.5.9.5.1 0 .2 0 .3-.1 3.2-1.2 6.6-1.2 9.8 0 .1 0 .2.1.3.1.4 0 .7-.2.9-.5.2-.3.3-.7.2-1.1C21.8 5.9 17.3 2 12 2ZM6.4 14.5c-2.2.8-4.3 1.9-6.2 3.4.1.1.1.1.2.1.4 0 .7-.2.9-.5.2-.3.3-.7.2-1.1C2.6 12.3 4 8.7 6.4 6c0 0 0-.1.1-.1.3 0 .6.2.8.4.3.3.3.7.1 1.1-1.1 2.2-1.7 4.6-1.9 7.1Z"></path>
+                </svg>
+                AquaFlow
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="wa-button wa-button-primary" popovertarget="contact-popover">
+                    Contact Us
+                </button>
+                <button class="mobile-menu-toggle" aria-label="Toggle navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="hero" class="hero-section">
+            <div class="hero-content wa-container">
+                <h1 class="wa-h1">Pure Water. Pure Life.</h1>
+                <p class="wa-text-xl">Get fresh, purified water delivered directly to your home or office. Simple, reliable, and refreshing.</p>
+                <a href="#services" class="wa-button wa-button-primary wa-button-lg">
+                    See Our Plans <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <section id="about" class="about-section wa-container">
+            <div class="about-image">
+                <i class="fa-solid fa-droplet"></i>
+            </div>
+            <div class="about-content">
+                <span class="wa-eyebrow">About AquaFlow</span>
+                <h2 class="wa-h2">Your Source for Purity</h2>
+                <p>AquaFlow was founded on a simple idea: everyone deserves access to clean, great-tasting water without the hassle. We use a state-of-the-art purification process to ensure every drop is perfect, and our subscription service makes hydration effortless.</p>
+                <p>From our sustainable bottling to our friendly delivery team, we're committed to quality and convenience.</p>
+            </div>
+        </section>
+
+        <section id="services" class="services-section">
+            <div class="wa-container">
+                <header class="section-header">
+                    <span class="wa-eyebrow">Our Plans</span>
+                    <h2 class="wa-h2">Find Your Perfect Flow</h2>
+                </header>
+
+                <div class="services-grid-container" style="container-type: inline-size; container-name: services-container;">
+                    
+                    <div class="wa-card service-card">
+                        <i class="fa-solid fa-user card-icon"></i>
+                        <h3 class="wa-h4">Personal Plan</h3>
+                        <p>Perfect for individuals and small families. Get 1-2 large bottles delivered monthly.</p>
+                        <div class="price">
+                            <span class="price-amount">$15</span>
+                            <span class="price-unit">/month</span>
+                        </div>
+                        <a href="#contact" class="wa-button wa-button-secondary">Choose Plan</a>
+                    </div>
+
+                    <div class="wa-card service-card popular-plan">
+                        <span class="popular-badge">Most Popular</span>
+                        <i class="fa-solid fa-users card-icon"></i>
+                        <h3 class="wa-h4">Family Plan</h3>
+                        <p>Our most popular option for families and thirsty households. 3-4 bottles delivered bi-weekly.</p>
+                        <div class="price">
+                            <span class="price-amount">$30</span>
+                            <span class="price-unit">/month</span>
+                        </div>
+                        <a href="#contact" class="wa-button wa-button-primary">Choose Plan</a>
+                    </div>
+
+                    <div class="wa-card service-card">
+                        <i class="fa-solid fa-building card-icon"></i>
+                        <h3 class="wa-h4">Business Plan</h3>
+                        <p>Keep your team hydrated and productive. Custom deliveries for your office needs.</p>
+                        <div class="price">
+                            <span class="price-amount">Contact Us</span>
+                            <span class="price-unit">for a quote</span>
+                        </div>
+                        <a href="#contact" class="wa-button wa-button-secondary">Get Quote</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="testimonial-section">
+            <div class="wa-container">
+                <header class="section-header">
+                    <span class="wa-eyebrow">Testimonials</span>
+                    <h2 class="wa-h2">Don't Just Take Our Word</h2>
+                </header>
+                <div class="testimonial-grid">
+                    <div class="wa-card testimonial-card">
+                        <p class="testimonial-quote">"AquaFlow is a lifesaver. The water is crisp and clean, and the delivery is always on time. I can't recommend them enough!"</p>
+                        <cite class="testimonial-author">
+                            <img src="https://via.placeholder.com/40" alt="Profile picture of Sarah K.">
+                            <span>Sarah K.</span>
+                        </cite>
+                    </div>
+                    <div class="wa-card testimonial-card">
+                        <p class="testimonial-quote">"Switching our office supply to AquaFlow was the best decision. The team loves the water, and the service is hassle-free."</p>
+                        <cite class="testimonial-author">
+                            <img src="https://via.placeholder.com/40" alt="Profile picture of Mark T.">
+                            <span>Mark T.</span>
+                        </cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section wa-container">
+            <div class="contact-content">
+                <span class="wa-eyebrow">Get Started</span>
+                <h2 class="wa-h2">Subscribe to AquaFlow Today</h2>
+                <p>Fill out the form below, and we'll get in touch to set up your first delivery. Hydration is just a click away.</p>
+            </div>
+            <form class="wa-card contact-form">
+                <div class="form-group">
+                    <label for="name" class="wa-label">Full Name</label>
+                    <input type="text" id="name" class="wa-input" placeholder="Jane Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email" class="wa-label">Email Address</label>
+                    <input type="email" id="email" class="wa-input" placeholder="jane.doe@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="plan" class="wa-label">Which plan interests you?</label>
+                    <select id="plan" class="wa-input">
+                        <option value="personal">Personal Plan</option>
+                        <option value="family">Family Plan</option>
+                        <option value="business">Business Plan</option>
+                    </select>
+                </div>
+                <button type="submit" class="wa-button wa-button-primary wa-button-full">Request Delivery</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="wa-container footer-content">
+            <div class="footer-left">
+                <a href="#" class="nav-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="logo-svg" fill="currentColor"><path d="M12 2c-5.3 0-9.8 3.9-10.8 9.1-.1.4 0 .8.2 1.1.2.3.6.5.9.5.1 0 .2 0 .3-.1 3.2-1.2 6.6-1.2 9.8 0 .1 0 .2.1.3.1.4 0 .7-.2.9-.5.2-.3.3-.7.2-1.1C21.8 5.9 17.3 2 12 2ZM6.4 14.5c-2.2.8-4.3 1.9-6.2 3.4.1.1.1.1.2.1.4 0 .7-.2.9-.5.2-.3.3-.7.2-1.1C2.6 12.3 4 8.7 6.4 6c0 0 0-.1.1-.1.3 0 .6.2.8.4.3.3.3.7.1 1.1-1.1 2.2-1.7 4.6-1.9 7.1Z"></path></svg>
+                    AquaFlow
+                </a>
+                <p class="footer-tagline">Pure Water, Delivered.</p>
+            </div>
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AquaFlow Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
